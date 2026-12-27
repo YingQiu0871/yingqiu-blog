@@ -4,7 +4,7 @@
   --page-deep: #ebedee;
   --ink: #2b2b2b;
   --ink-soft: #5f5f6b;
-  --ink-faint: #90909e;
+  --ink-faint: #6f6f7a;
   --glass: rgba(255, 255, 255, 0.66);
   --glass-strong: rgba(255, 255, 255, 0.82);
   --glass-border: rgba(255, 255, 255, 0.72);
@@ -446,7 +446,8 @@ h3,
   object-fit: cover;
 }
 
-.hero h1 {
+.hero h1,
+.hero h2 {
   margin-bottom: 8px;
   font-size: clamp(1.7rem, 4.5vw, 2.4rem);
   background: var(--btn-grad);
@@ -537,7 +538,8 @@ h3,
     var(--glow);
 }
 
-.blog-heading h1 {
+.blog-heading h1,
+.blog-heading h2 {
   margin-bottom: 12px;
   font-size: clamp(1.9rem, 5vw, 2.8rem);
   background: var(--btn-grad);
@@ -1996,4 +1998,30 @@ a.tag:hover {
 .stage-tabs[data-count='3'],
 .column-feature-stages[data-count='3'] {
   grid-template-columns: repeat(3, 1fr);
+}
+
+/* Skip link: visible only when focused by keyboard. */
+.skip-link {
+  position: absolute;
+  left: 16px;
+  top: -100px;
+  z-index: 1000;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--page);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: var(--glow);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 12px;
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+.blog-main:focus {
+  outline: none;
 }

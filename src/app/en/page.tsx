@@ -58,7 +58,7 @@ export default function EnglishIndexPage() {
 
       <header className="blog-heading">
         <p className="eyebrow">Contents</p>
-        <h1>Five sections</h1>
+        <h2>Five sections</h2>
         <p>
           Moments are the self of now, Old Letters the self of then, Music what
           I love, Quest what I seek, and Essays what I write down myself: long-form
@@ -80,7 +80,7 @@ export default function EnglishIndexPage() {
 
       <header className="blog-heading">
         <p className="eyebrow">Recent</p>
-        <h1>Recent writings</h1>
+        <h2>Recent writings</h2>
         <p>
           Occasional notes on life, old times, sounds and reading. New pages
           appear slowly — only when there is something worth keeping.

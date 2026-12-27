@@ -19,6 +19,8 @@ type PlaylistsData = {
   collected: (PlaylistMeta & { creator: string })[];
 };
 
+const secureCover = (url: string) => url.replace(/^http:\/\//i, 'https://');
+
 function loadData(): PlaylistsData | null {
   try {
     const raw = fs.readFileSync(path.join(process.cwd(), 'public/music', 'playlists.json'), 'utf8');
@@ -78,7 +80,7 @@ export default function PlaylistIndex({ lang, embedded = false }: { lang: Locale
         <div className="content-card playlist-hero">
           {data.favourite.coverImgUrl && (
             // eslint-disable-next-line @next/next/no-img-element -- remote cover from NetEase CDN
-            <img src={data.favourite.coverImgUrl} alt="" loading="lazy" />
+            <img src={secureCover(data.favourite.coverImgUrl)} alt="" loading="lazy" />
           )}
           <div className="playlist-hero-copy">
             <p className="eyebrow">{zh ? '我喜欢的音乐' : 'Favourite Songs'}</p>
@@ -110,7 +112,7 @@ export default function PlaylistIndex({ lang, embedded = false }: { lang: Locale
               <a className="playlist-card" key={p.id} href={p.url} target="_blank" rel="noreferrer">
                 {p.coverImgUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element -- remote cover from NetEase CDN
-                  <img src={p.coverImgUrl} alt="" loading="lazy" />
+                  <img src={secureCover(p.coverImgUrl)} alt="" loading="lazy" />
                 ) : (
                   <span className="playlist-card-blank" aria-hidden="true">
                     ♪

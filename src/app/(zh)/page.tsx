@@ -54,7 +54,7 @@ export default function ChineseIndexPage() {
 
       <header className="blog-heading">
         <p className="eyebrow">栏目</p>
-        <h1>五个栏目</h1>
+        <h2>五个栏目</h2>
         <p>
           浮光是现在的我，旧笺是过去的我，流声是我喜欢的，求索是我追寻的，
           笔谈是我自己写下的长文与整理稿。
@@ -73,7 +73,7 @@ export default function ChineseIndexPage() {
 
       <header className="blog-heading">
         <p className="eyebrow">近作</p>
-        <h1>最近书写</h1>
+        <h2>最近书写</h2>
         <p>关于生活、旧时光、声音与阅读的零星记录。写得不多，值得留下的才落笔。</p>
       </header>
       <div className="stack-list">

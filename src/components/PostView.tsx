@@ -16,6 +16,7 @@ import {
 import { getColumn, columnName, columnPath, stageName, stagePath } from '@/lib/columns';
 import { categoryName, categoryPath, getCategory, tagPath } from '@/lib/categories';
 import { Embed, MusicList, NoteFrame } from '@/components/embeds';
+import { SITE_URL } from '@/lib/metadata';
 import { flatColumnPosts } from '@/components/ColumnIndex';
 import { stagePosts } from '@/components/StageIndex';
 
@@ -51,8 +52,29 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
     }
   }
 
+  const postUrl = `${SITE_URL}${postPath(lang, post.slug)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+    url: postUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    author: { '@type': 'Person', name: lang === 'zh' ? '谷昱宁' : 'Yuning Gu', url: 'https://yingqiu.me' },
+    publisher: { '@type': 'Person', name: lang === 'zh' ? '谷昱宁' : 'Yuning Gu', url: 'https://yingqiu.me' },
+    ...(post.cover ? { image: post.cover.startsWith('http') ? post.cover : `${SITE_URL}${post.cover}` } : {}),
+    ...(post.tags.length > 0 ? { keywords: post.tags.join(', ') } : {}),
+  };
+
   return (
     <article>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <header className="blog-post-header">
         {category && (
           <p className="eyebrow">

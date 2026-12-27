@@ -20,7 +20,11 @@ export async function generateMetadata({
     en: { title: `#${tag}`, description: `Posts tagged ${tag} — notes, letters and fragments by Yingqiu.` },
     zh: { title: `#${tag}`, description: `标签 ${tag} 下的文章 — 来自 Yingqiu 的笔记与信笺。` },
   };
-  return createPageMetadata('zh', `/tags/${encodeURIComponent(tag)}/`, copy);
+  // Tags are language-specific: only link the other language when the same tag exists there.
+  const shared = getAllTags('en').some((item) => item.tag === tag);
+  return createPageMetadata('zh', `/tags/${encodeURIComponent(tag)}/`, copy, {
+    languages: { zh: `/tags/${encodeURIComponent(tag)}/`, ...(shared ? { en: `/en/tags/${encodeURIComponent(tag)}/` } : {}) },
+  });
 }
 
 export default async function ChineseTagPage({

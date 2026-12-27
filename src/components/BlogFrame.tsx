@@ -66,6 +66,9 @@ export default function BlogFrame({
 
   return (
     <div className="blog-frame">
+      <a className="skip-link" href="#main-content">
+        {lang === 'zh' ? '跳到正文' : 'Skip to content'}
+      </a>
       <div className="petals" aria-hidden="true">
         {Array.from({ length: 24 }, (_, index) => (
           <span className="petal" key={index} />
@@ -86,13 +89,18 @@ export default function BlogFrame({
           </Link>
 
           <nav className="category-strip" aria-label={lang === 'zh' ? '栏目导航' : 'Section navigation'}>
-            <Link className={isActive(homePath(lang)) ? 'active' : ''} href={homePath(lang)}>
+            <Link
+              className={isActive(homePath(lang)) ? 'active' : ''}
+              aria-current={isActive(homePath(lang)) ? 'page' : undefined}
+              href={homePath(lang)}
+            >
               {lang === 'zh' ? '首页' : 'Home'}
             </Link>
             {CATEGORIES.map((category) => (
               <Link
                 key={category.id}
                 className={isActive(categoryPath(lang, category.id)) ? 'active' : ''}
+                aria-current={isActive(categoryPath(lang, category.id)) ? 'page' : undefined}
                 href={categoryPath(lang, category.id)}
               >
                 {categoryName(category, lang)}
@@ -129,7 +137,9 @@ export default function BlogFrame({
         </div>
       </header>
 
-      <main className="blog-main">{children}</main>
+      <main className="blog-main" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
 
       <footer className="blog-footer">
         <span>

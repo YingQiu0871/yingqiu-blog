@@ -15,10 +15,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost('zh', slug);
   if (!post) return {};
-  return createPageMetadata('zh', postPath('zh', slug), {
-    en: { title: post.title, description: post.description },
-    zh: { title: post.title, description: post.description },
-  });
+  return createPageMetadata(
+    'zh',
+    postPath('zh', slug),
+    {
+      en: { title: post.title, description: post.description },
+      zh: { title: post.title, description: post.description },
+    },
+    { article: { publishedTime: post.date, modifiedTime: post.updated } },
+  );
 }
 
 export default async function ChinesePostPage({
