@@ -40,6 +40,7 @@ export default async function ChinesePostPage({
 
     return (
       <div className="content-card blog-fallback">
+        <p className="eyebrow">博客</p>
         <h1>{counterpart.title}</h1>
         <p>这篇文章暂时只有英文版。你可以阅读原文，或回到博客列表。</p>
         <div className="blog-fallback-actions">

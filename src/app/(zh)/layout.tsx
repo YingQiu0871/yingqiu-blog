@@ -1,4 +1,9 @@
 import type { Metadata, Viewport } from 'next';
+// Self-hosted fonts (fontsource, unicode-range sliced) — no Google Fonts fetch at build time.
+import '@fontsource/baloo-2/600.css';
+import '@fontsource/baloo-2/700.css';
+import '@fontsource/baloo-2/800.css';
+import '@fontsource/zcool-kuaile/index.css';
 import '../globals.css';
 import RootDocument from '@/components/RootDocument';
 
@@ -7,8 +12,8 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: 'cover',
   themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f6f3ee' },
-    { media: '(prefers-color-scheme: dark)', color: '#1c1b19' },
+    { media: '(prefers-color-scheme: light)', color: '#fdfbfb' },
+    { media: '(prefers-color-scheme: dark)', color: '#21252b' },
   ],
 };
 

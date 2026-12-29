@@ -23,6 +23,7 @@ export default function ArchiveIndex({ lang }: { lang: Locale }) {
   return (
     <>
       <header className="blog-heading">
+        <p className="eyebrow">{lang === 'zh' ? '归档' : 'Archive'}</p>
         <h1>{lang === 'zh' ? '所有文章' : 'Everything so far'}</h1>
         <p>
           {lang === 'zh'

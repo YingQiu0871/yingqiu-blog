@@ -40,6 +40,7 @@ export default async function EnglishPostPage({
 
     return (
       <div className="content-card blog-fallback">
+        <p className="eyebrow">Blog</p>
         <h1>{counterpart.title}</h1>
         <p>
           This post is not available in English yet. You can read the original,
