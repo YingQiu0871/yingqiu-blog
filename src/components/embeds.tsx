@@ -20,7 +20,7 @@ export function Embed({ src, title, height = 152 }: { src?: string; title?: stri
   );
 }
 
-/** Renders the `music` frontmatter list as a quiet glass track list. */
+/** Renders the `music` frontmatter list as a quiet track list. */
 export function MusicList({ tracks, lang }: { tracks: MusicTrack[]; lang: string }) {
   return (
     <section className="music-list">

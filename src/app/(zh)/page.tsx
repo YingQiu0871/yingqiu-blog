@@ -31,30 +31,18 @@ export default function ChineseIndexPage() {
         <div className="hero-avatar">
           <img src="/images/avatar.jpg" alt="" width={460} height={460} />
         </div>
-        <h1>秋水有信</h1>
-        <p className="site-tagline">Notes, letters and fragments by Yingqiu.</p>
-        <p className="slogan">{SLOGAN}</p>
-        <div className="hero-stats">
-          <div>
-            <strong>{allPosts.length}</strong>
-            <span>文章</span>
-          </div>
-          <span className="hero-divider" aria-hidden="true" />
-          <div>
-            <strong>{tagCount}</strong>
-            <span>标签</span>
-          </div>
-          <span className="hero-divider" aria-hidden="true" />
-          <a href="/feed.xml">
-            <strong>RSS</strong>
-            <span>订阅</span>
-          </a>
+        <div className="hero-copy">
+          <h1>秋水有信</h1>
+          <p className="site-tagline">Notes, letters and fragments by Yingqiu.</p>
+          <p className="slogan">{SLOGAN}</p>
+          <p className="hero-stats">
+            {allPosts.length} 篇文章 · {tagCount} 个标签 · <a href="/feed.xml">RSS</a>
+          </p>
         </div>
       </section>
 
       <header className="blog-heading">
-        <p className="eyebrow">栏目</p>
-        <h1>五个栏目</h1>
+        <h2>五个栏目</h2>
         <p>
           浮光是现在的我，旧笺是过去的我，流声是我喜欢的，求索是我追寻的，
           笔谈是我自己写下的长文与整理稿。
@@ -63,7 +51,6 @@ export default function ChineseIndexPage() {
       <div className="category-grid">
         {counts.map(({ category, count }) => (
           <a className="category-card" key={category.id} href={categoryPath('zh', category.id)}>
-            <span className="category-dot" style={{ background: category.accent }} aria-hidden="true" />
             <span className="category-card-name">{categoryName(category, 'zh')}</span>
             <span className="category-card-line">{category.zh.homeLine}</span>
             <span className="category-card-count">{count} 篇</span>
@@ -72,8 +59,7 @@ export default function ChineseIndexPage() {
       </div>
 
       <header className="blog-heading">
-        <p className="eyebrow">近作</p>
-        <h1>最近书写</h1>
+        <h2>最近书写</h2>
         <p>关于生活、旧时光、声音与阅读的零星记录。写得不多，值得留下的才落笔。</p>
       </header>
       <div className="stack-list">

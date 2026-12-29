@@ -64,7 +64,6 @@ export default function PlaylistIndex({ lang, embedded = false }: { lang: Locale
         </>
       ) : (
         <header className="blog-heading">
-          <p className="eyebrow">{zh ? '歌单' : 'Playlists'}</p>
           <h1>{zh ? '我的歌单' : 'My playlists'}</h1>
           <p>
             {zh
@@ -81,7 +80,7 @@ export default function PlaylistIndex({ lang, embedded = false }: { lang: Locale
             <img src={data.favourite.coverImgUrl} alt="" loading="lazy" />
           )}
           <div className="playlist-hero-copy">
-            <p className="eyebrow">{zh ? '我喜欢的音乐' : 'Favourite Songs'}</p>
+            <p className="crumb">{zh ? '我喜欢的音乐' : 'Favourite Songs'}</p>
             <h2>{data.favourite.name}</h2>
             <p>
               {zh

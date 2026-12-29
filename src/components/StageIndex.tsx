@@ -33,9 +33,9 @@ export default function StageIndex({
   return (
     <>
       <header className="blog-heading">
-        <p className="eyebrow">
+        <p className="crumb">
           {category && <Link href={categoryPath(lang, category.id)}>{categoryName(category, lang)}</Link>}
-          {' › '}
+          {' / '}
           <Link href={columnPath(lang, column.id)}>{colName}</Link>
         </p>
         <h1>{sc.name}</h1>

@@ -18,6 +18,8 @@ import { categoryName, categoryPath, getCategory, tagPath } from '@/lib/categori
 import { Embed, MusicList, NoteFrame } from '@/components/embeds';
 import { flatColumnPosts } from '@/components/ColumnIndex';
 import { stagePosts } from '@/components/StageIndex';
+import PostToc from '@/components/PostToc';
+import { extractHeadings } from '@/lib/headings';
 
 const mdxOptions = {
   mdxOptions: {
@@ -34,7 +36,6 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
   const stage = column?.stages.find((item) => item.id === post.stage);
   const homeHref = lang === 'zh' ? '/' : '/en/';
 
-  // In a flat column or a sequential stage (chapters read in order) offer previous / next links.
   let previous: BlogPost | undefined;
   let next: BlogPost | undefined;
   const siblings =
@@ -52,18 +53,18 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
   }
 
   return (
-    <article>
+    <article className="post-page">
       <header className="blog-post-header">
         {category && (
-          <p className="eyebrow">
+          <p className="crumb">
             <Link href={categoryPath(lang, post.category)}>{categoryName(category, lang)}</Link>
             {column && (
               <>
-                {' › '}
+                {' / '}
                 <Link href={columnPath(lang, column.id)}>{columnName(column, lang)}</Link>
                 {stage && (
                   <>
-                    {' › '}
+                    {' / '}
                     <Link href={stagePath(lang, column.id, stage.id)}>{stageName(stage, lang)}</Link>
                   </>
                 )}
@@ -119,6 +120,8 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
 
       {post.music && <MusicList tracks={post.music} lang={lang} />}
 
+      <PostToc lang={lang} items={extractHeadings(post.source)} />
+
       <div className="blog-article">
         <MDXRemote source={post.source} options={mdxOptions} components={{ Embed, NoteFrame }} />
       </div>
@@ -147,12 +150,12 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
       <footer className="blog-post-footer">
         {column ? (
           <Link className="text-link" href={columnPath(lang, column.id)}>
-            ← {columnName(column, lang)}
+            {columnName(column, lang)}
           </Link>
         ) : (
           category && (
             <Link className="text-link" href={categoryPath(lang, post.category)}>
-              ← {categoryName(category, lang)}
+              {categoryName(category, lang)}
             </Link>
           )
         )}

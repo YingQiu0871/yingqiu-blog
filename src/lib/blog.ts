@@ -31,7 +31,7 @@ export type BlogPost = {
   quoteSource?: string;
   /** Optional cover image path, e.g. `/images/covers/summer-2026.jpg`. */
   cover?: string;
-  /** For 流声 (liusheng): track list rendered as a glass panel. */
+  /** For 流声 (liusheng): track list rendered above the post body. */
   music?: MusicTrack[];
   /** Optional column inside the category, e.g. `study-notes` (under 求索). */
   column?: string;
