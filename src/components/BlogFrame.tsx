@@ -66,6 +66,11 @@ export default function BlogFrame({
       <a className="skip-link" href="#main-content">
         {lang === 'zh' ? '跳到正文' : 'Skip to content'}
       </a>
+      <div className="petals" aria-hidden="true">
+        {Array.from({ length: 24 }, (_, index) => (
+          <span className="petal" key={index} />
+        ))}
+      </div>
       <header className="blog-header">
         <div className="blog-header-inner">
           <Link className="blog-brand" href={homePath(lang)}>
@@ -109,7 +114,7 @@ export default function BlogFrame({
 
           <nav className="blog-nav" aria-label={lang === 'zh' ? '博客导航' : 'Blog navigation'}>
             <a href={MAIN_SITE_URL} target="_blank" rel="noreferrer">
-              {lang === 'zh' ? '学术主页' : 'Portfolio'}
+              {lang === 'zh' ? '学术主页' : 'Portfolio'} ↗
             </a>
             <Link
               className="language-link"
@@ -148,7 +153,7 @@ export default function BlogFrame({
           <Link href={archivePath(lang)}>{lang === 'zh' ? '归档' : 'Archive'}</Link>
         </span>
         <a href={MAIN_SITE_URL} target="_blank" rel="noreferrer">
-          yingqiu.me
+          yingqiu.me ↗
         </a>
       </footer>
     </div>

@@ -10,7 +10,7 @@ export default function TagIndex({ lang, tag }: { lang: Locale; tag: string }) {
   return (
     <>
       <header className="blog-heading">
-        <p className="crumb">{lang === 'zh' ? '标签' : 'Tag'}</p>
+        <p className="eyebrow">{lang === 'zh' ? '标签' : 'Tag'}</p>
         <h1>#{tag}</h1>
         <p>
           {lang === 'zh'

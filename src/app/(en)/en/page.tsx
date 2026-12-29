@@ -32,20 +32,32 @@ export default function EnglishIndexPage() {
         <div className="hero-avatar">
           <img src="/images/avatar.jpg" alt="" width={460} height={460} />
         </div>
-        <div className="hero-copy">
-          <h1>Qiushui Youxin</h1>
-          <p className="site-tagline">Notes, letters and fragments by Yingqiu.</p>
-          <p className="slogan" lang="zh">
-            {SLOGAN}
-          </p>
-          <p className="slogan-en">{SLOGAN_EN}</p>
-          <p className="hero-stats">
-            {allPosts.length} entries · {tagCount} tags · <a href="/feed.xml">RSS</a>
-          </p>
+        <h1>Qiushui Youxin</h1>
+        <p className="site-tagline">Notes, letters and fragments by Yingqiu.</p>
+        <p className="slogan" lang="zh">
+          {SLOGAN}
+        </p>
+        <p className="slogan-en">{SLOGAN_EN}</p>
+        <div className="hero-stats">
+          <div>
+            <strong>{allPosts.length}</strong>
+            <span>Entries</span>
+          </div>
+          <span className="hero-divider" aria-hidden="true" />
+          <div>
+            <strong>{tagCount}</strong>
+            <span>Tags</span>
+          </div>
+          <span className="hero-divider" aria-hidden="true" />
+          <a href="/feed.xml">
+            <strong>RSS</strong>
+            <span>Subscribe</span>
+          </a>
         </div>
       </section>
 
       <header className="blog-heading">
+        <p className="eyebrow">Contents</p>
         <h2>Five sections</h2>
         <p>
           Moments are the self of now, Old Letters the self of then, Music what
@@ -56,6 +68,7 @@ export default function EnglishIndexPage() {
       <div className="category-grid">
         {counts.map(({ category, count }) => (
           <a className="category-card" key={category.id} href={categoryPath('en', category.id)}>
+            <span className="category-dot" style={{ background: category.accent }} aria-hidden="true" />
             <span className="category-card-name">{categoryName(category, 'en')}</span>
             <span className="category-card-line">{category.en.homeLine}</span>
             <span className="category-card-count">
@@ -66,6 +79,7 @@ export default function EnglishIndexPage() {
       </div>
 
       <header className="blog-heading">
+        <p className="eyebrow">Recent</p>
         <h2>Recent writings</h2>
         <p>
           Occasional notes on life, old times, sounds and reading. New pages

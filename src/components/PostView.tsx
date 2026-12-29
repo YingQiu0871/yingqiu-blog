@@ -71,22 +71,22 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
   };
 
   return (
-    <article className="post-page">
+    <article>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
       />
       <header className="blog-post-header">
         {category && (
-          <p className="crumb">
+          <p className="eyebrow">
             <Link href={categoryPath(lang, post.category)}>{categoryName(category, lang)}</Link>
             {column && (
               <>
-                {' / '}
+                {' › '}
                 <Link href={columnPath(lang, column.id)}>{columnName(column, lang)}</Link>
                 {stage && (
                   <>
-                    {' / '}
+                    {' › '}
                     <Link href={stagePath(lang, column.id, stage.id)}>{stageName(stage, lang)}</Link>
                   </>
                 )}
@@ -172,12 +172,12 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
       <footer className="blog-post-footer">
         {column ? (
           <Link className="text-link" href={columnPath(lang, column.id)}>
-            {columnName(column, lang)}
+            ← {columnName(column, lang)}
           </Link>
         ) : (
           category && (
             <Link className="text-link" href={categoryPath(lang, post.category)}>
-              {categoryName(category, lang)}
+              ← {categoryName(category, lang)}
             </Link>
           )
         )}
