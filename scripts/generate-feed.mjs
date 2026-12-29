@@ -101,7 +101,7 @@ const feed = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>Qiushui Youxin · 秋水有信</title>
     <link>${SITE_URL}/</link>
-    <description>Notes, letters and fragments by Yingqiu — life, old writings, music, reading, and the long road of learning.</description>
+    <description>Notes by Yingqiu on daily life, music, reading, and studying, along with older writings.</description>
     <language>zh-CN</language>
     <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
