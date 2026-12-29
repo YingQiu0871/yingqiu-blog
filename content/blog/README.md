@@ -8,11 +8,11 @@
 
 | id       | 中文 | 英文 | 中文 URL            | 英文 URL            | 含义           |
 | -------- | ---- | ---- | ------------------- | ------------------- | -------------- |
-| fuguang  | 浮光 | Moments | `/fuguang/`          | `/en/moments/`      | 现在的我       |
-| jiujian  | 旧笺 | Old Letters | `/jiujian/`      | `/en/old-letters/`  | 过去的我       |
-| liusheng | 流声 | Music | `/liusheng/`         | `/en/music/`        | 我喜欢的       |
-| qiushu   | 求索 | Quest | `/qiushu/`           | `/en/quest/`        | 我追寻的       |
-| bitan    | 笔谈 | Essays | `/bitan/`            | `/en/essays/`       | 我写下的：原创长文与整理稿 |
+| fuguang  | 浮光 | Moments | `/fuguang/`          | `/en/moments/`      | 日常随笔与见闻 |
+| jiujian  | 旧笺 | Old Letters | `/jiujian/`      | `/en/old-letters/`  | 早年旧稿，按年份归档 |
+| liusheng | 流声 | Music | `/liusheng/`         | `/en/music/`        | 常听的歌单与音乐 |
+| qiushu   | 求索 | Quest | `/qiushu/`           | `/en/quest/`        | 课程笔记、考试与科研 |
+| bitan    | 笔谈 | Essays | `/bitan/`            | `/en/essays/`       | 长文、读书笔记与专题整理 |
 
 `category` 缺省或写错时回退为 `fuguang`，不会导致构建失败。
 

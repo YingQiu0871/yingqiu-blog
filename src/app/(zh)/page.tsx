@@ -8,11 +8,11 @@ export function generateMetadata() {
     en: {
       title: 'Home',
       description:
-        'Notes, letters and fragments by Yingqiu — on life, old writings, music, reading, and the long road of learning.',
+        'Notes by Yingqiu on daily life, music, reading, and studying, along with older writings.',
     },
     zh: {
       title: '首页',
-      description: '来自 Yingqiu 的笔记、信笺与片段：生活、旧文、音乐、阅读，以及求索的长路。',
+      description: '来自 Yingqiu 的笔记、信笺与片段：生活、旧文、音乐、阅读与学习。',
     },
   });
 }
@@ -55,10 +55,7 @@ export default function ChineseIndexPage() {
       <header className="blog-heading">
         <p className="eyebrow">栏目</p>
         <h2>五个栏目</h2>
-        <p>
-          浮光是现在的我，旧笺是过去的我，流声是我喜欢的，求索是我追寻的，
-          笔谈是我自己写下的长文与整理稿。
-        </p>
+        <p>按内容分了五个地方，想看哪类直接进。</p>
       </header>
       <div className="category-grid">
         {counts.map(({ category, count }) => (
@@ -73,8 +70,7 @@ export default function ChineseIndexPage() {
 
       <header className="blog-heading">
         <p className="eyebrow">近作</p>
-        <h2>最近书写</h2>
-        <p>关于生活、旧时光、声音与阅读的零星记录。写得不多，值得留下的才落笔。</p>
+        <h2>最近更新</h2>
       </header>
       <div className="stack-list">
         {posts.map((post) => (

@@ -22,7 +22,7 @@ export const metadata: Metadata = {
     default: '秋水有信',
     template: '%s | 秋水有信',
   },
-  description: '来自 Yingqiu 的笔记、信笺与片段：生活、旧文、音乐、阅读，以及求索的长路。',
+  description: '来自 Yingqiu 的笔记、信笺与片段：生活、旧文、音乐、阅读与学习。',
 };
 
 export default function ChineseLayout({ children }: { children: React.ReactNode }) {

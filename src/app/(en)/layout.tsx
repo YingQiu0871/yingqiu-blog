@@ -23,7 +23,7 @@ export const metadata: Metadata = {
     template: '%s | Qiushui Youxin',
   },
   description:
-    'Notes, letters and fragments by Yingqiu — on life, old writings, music, reading, and the long road of learning.',
+    'Notes by Yingqiu on daily life, music, reading, and studying, along with older writings.',
 };
 
 export default function EnglishLayout({ children }: { children: React.ReactNode }) {
