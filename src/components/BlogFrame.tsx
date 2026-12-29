@@ -33,7 +33,6 @@ export default function BlogFrame({
     const base = rest === '' ? '/' : rest;
     const firstSegment = base.split('/')[1] ?? '';
 
-    // Columns live under a category: /qiushu/xuexi-biji/y1/ <-> /en/quest/study-notes/y1/
     const match = matchColumnPath(lang, base);
     if (match) {
       return match.stageId
@@ -41,12 +40,10 @@ export default function BlogFrame({
         : columnPath(nextLang, match.column.id);
     }
 
-    // Category pages: map the slug across languages.
     const category = getCategoryBySlug(lang, firstSegment);
     if (category) return categoryPath(nextLang, category.id);
 
     if (base.startsWith('/archive')) return archivePath(nextLang);
-    // Tags differ between languages; land on the counterpart archive page.
     if (base.startsWith('/tags/')) return archivePath(nextLang);
     if (base.startsWith('/posts/')) {
       const slug = base.replace('/posts/', '').replace(/\/$/, '');
@@ -66,11 +63,9 @@ export default function BlogFrame({
 
   return (
     <div className="blog-frame">
-      <div className="petals" aria-hidden="true">
-        {Array.from({ length: 24 }, (_, index) => (
-          <span className="petal" key={index} />
-        ))}
-      </div>
+      <a className="skip-link" href="#main-content">
+        {lang === 'zh' ? '跳到正文' : 'Skip to content'}
+      </a>
       <header className="blog-header">
         <div className="blog-header-inner">
           <Link className="blog-brand" href={homePath(lang)}>
@@ -86,13 +81,25 @@ export default function BlogFrame({
           </Link>
 
           <nav className="category-strip" aria-label={lang === 'zh' ? '栏目导航' : 'Section navigation'}>
-            <Link className={isActive(homePath(lang)) ? 'active' : ''} href={homePath(lang)}>
+            <Link
+              className={isActive(homePath(lang)) ? 'active' : ''}
+              aria-current={isActive(homePath(lang)) ? 'page' : undefined}
+              href={homePath(lang)}
+            >
               {lang === 'zh' ? '首页' : 'Home'}
+            </Link>
+            <Link
+              className={isActive(archivePath(lang)) ? 'active' : ''}
+              aria-current={isActive(archivePath(lang)) ? 'page' : undefined}
+              href={archivePath(lang)}
+            >
+              {lang === 'zh' ? '归档' : 'Archive'}
             </Link>
             {CATEGORIES.map((category) => (
               <Link
                 key={category.id}
                 className={isActive(categoryPath(lang, category.id)) ? 'active' : ''}
+                aria-current={isActive(categoryPath(lang, category.id)) ? 'page' : undefined}
                 href={categoryPath(lang, category.id)}
               >
                 {categoryName(category, lang)}
@@ -102,7 +109,7 @@ export default function BlogFrame({
 
           <nav className="blog-nav" aria-label={lang === 'zh' ? '博客导航' : 'Blog navigation'}>
             <a href={MAIN_SITE_URL} target="_blank" rel="noreferrer">
-              {lang === 'zh' ? '学术主页' : 'Portfolio'} ↗
+              {lang === 'zh' ? '学术主页' : 'Portfolio'}
             </a>
             <Link
               className="language-link"
@@ -129,7 +136,9 @@ export default function BlogFrame({
         </div>
       </header>
 
-      <main className="blog-main">{children}</main>
+      <main className="blog-main" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
 
       <footer className="blog-footer">
         <span>
@@ -139,7 +148,7 @@ export default function BlogFrame({
           <Link href={archivePath(lang)}>{lang === 'zh' ? '归档' : 'Archive'}</Link>
         </span>
         <a href={MAIN_SITE_URL} target="_blank" rel="noreferrer">
-          yingqiu.me ↗
+          yingqiu.me
         </a>
       </footer>
     </div>

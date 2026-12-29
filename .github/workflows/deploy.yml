@@ -10,6 +10,8 @@ env:
 on:
   push:
     branches: [main]
+  pull_request:
+    branches: [main]
   # The 流声 NetEase sync runs in `prebuild`, so it only refreshes when a build runs.
   # Rebuild daily (04:17 Beijing time) to keep it in sync without a manual push.
   schedule:
@@ -20,8 +22,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: deploy
-  cancel-in-progress: true
+  # Pull requests get their own group so they never queue behind or block a deploy.
+  group: ${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || 'deploy' }}
+  # Never cancel a run in progress: a cancelled deploy could interrupt `rsync --delete`.
+  cancel-in-progress: false
 
 jobs:
   build:
@@ -49,6 +53,7 @@ jobs:
         run: npm run build
 
       - name: Upload site artifact
+        if: github.event_name != 'pull_request'
         uses: actions/upload-artifact@v4
         with:
           name: site
@@ -57,7 +62,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/main'
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - name: Download site artifact
@@ -71,13 +76,36 @@ jobs:
         with:
           key: ${{ secrets.DEPLOY_SSH_KEY }}
           name: id_rsa
+          # Host keys are written in the next step. "unnecessary" keeps this
+          # action from failing when DEPLOY_KNOWN_HOSTS is not set yet.
           known_hosts: unnecessary
+          if_key_exists: replace
+
+      - name: Configure SSH host checking
+        env:
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          if [ -n "$DEPLOY_KNOWN_HOSTS" ]; then
+            printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+            chmod 600 ~/.ssh/known_hosts
+            echo "SSH_STRICT=yes" >> "$GITHUB_ENV"
+          else
+            echo "DEPLOY_KNOWN_HOSTS is not set; falling back to accept-new."
+            echo "Add the server host key as a secret before relying on strict checks."
+            echo "SSH_STRICT=accept-new" >> "$GITHUB_ENV"
+          fi
 
       - name: Sync to server
+        env:
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_PATH: ${{ vars.DEPLOY_PATH || '/var/www/blog' }}
         run: |
           rsync -az --delete \
-            -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=accept-new" \
-            out/ "${{ secrets.DEPLOY_USER }}@${{ secrets.DEPLOY_HOST }}:${{ vars.DEPLOY_PATH || '/var/www/blog' }}/"
+            -e "ssh -p $DEPLOY_PORT -o StrictHostKeyChecking=$SSH_STRICT" \
+            out/ "${DEPLOY_USER}@${DEPLOY_HOST}:${DEPLOY_PATH}/"
 
   # GitHub disables scheduled workflows in public repos after 60 days without
   # repository activity; re-enabling this workflow on each run resets that timer.

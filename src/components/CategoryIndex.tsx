@@ -22,7 +22,7 @@ export default function CategoryIndex({
   return (
     <>
       <header className="blog-heading">
-        <p className="eyebrow">{lang === 'zh' ? '栏目' : 'Section'}</p>
+        <p className="crumb">{lang === 'zh' ? '栏目' : 'Section'}</p>
         <h1>{categoryName(category, lang)}</h1>
         <p>{copy.description}</p>
       </header>

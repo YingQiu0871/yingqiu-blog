@@ -1,13 +1,34 @@
 import type { MetadataRoute } from 'next';
-import { getAllPosts, getAllTags, postPath } from '@/lib/blog';
+import { getAllPosts, getAllTags, getPosts, postPath, type BlogPost } from '@/lib/blog';
 import { CATEGORIES, archivePath, categoryPath, tagPath } from '@/lib/categories';
 import { COLUMNS, columnPath, stagePath } from '@/lib/columns';
-import { SITE_URL } from '@/lib/metadata';
+import { SITE_URL, hreflangLanguages, type LanguagePaths } from '@/lib/metadata';
 
 export const dynamic = 'force-static';
 
+type Lang = 'en' | 'zh';
+
+const LANGS: readonly Lang[] = ['en', 'zh'];
+
+/** Latest publication or update date among the given posts (ISO `YYYY-MM-DD`). */
+function latestDate(posts: BlogPost[]): string | undefined {
+  let latest: string | undefined;
+  for (const post of posts) {
+    for (const value of [post.date, post.updated]) {
+      if (value && (!latest || value > latest)) latest = value;
+    }
+  }
+  return latest;
+}
+
+const alternatesFor = (paths: LanguagePaths) => ({ languages: hreflangLanguages(paths) });
+
 export default function sitemap(): MetadataRoute.Sitemap {
   const posts = getAllPosts();
+  const latestByLang = Object.fromEntries(LANGS.map((lang) => [lang, latestDate(getPosts(lang))])) as Record<
+    Lang,
+    string | undefined
+  >;
 
   const postEntries = posts.map((post) => {
     const counterpart = posts.find((p) => p.slug === post.slug && p.lang !== post.lang);
@@ -16,67 +37,87 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: post.updated ?? post.date,
       changeFrequency: 'monthly' as const,
       priority: 0.6,
-      ...(counterpart
-        ? {
-            alternates: {
-              languages: {
-                en: `${SITE_URL}${postPath('en', post.slug)}`,
-                zh: `${SITE_URL}${postPath('zh', post.slug)}`,
-              },
-            },
-          }
-        : {}),
+      alternates: alternatesFor(
+        counterpart
+          ? { en: postPath('en', post.slug), zh: postPath('zh', post.slug) }
+          : { [post.lang]: postPath(post.lang, post.slug) },
+      ),
     };
   });
 
   const categoryEntries = CATEGORIES.flatMap((category) =>
-    (['en', 'zh'] as const).map((lang) => ({
+    LANGS.map((lang) => ({
       url: `${SITE_URL}${categoryPath(lang, category.id)}`,
-      lastModified: new Date('2026-08-14'),
+      lastModified: latestDate(getPosts(lang, { category: category.id })) ?? latestByLang[lang],
       changeFrequency: 'weekly' as const,
       priority: 0.8,
+      alternates: alternatesFor({
+        zh: categoryPath('zh', category.id),
+        en: categoryPath('en', category.id),
+      }),
     })),
   );
 
   const columnEntries = COLUMNS.flatMap((column) =>
-    (['en', 'zh'] as const).flatMap((lang) =>
-      [columnPath(lang, column.id), ...column.stages.map((stage) => stagePath(lang, column.id, stage.id))].map((path) => ({
+    LANGS.flatMap((lang) => {
+      const columnPosts = getPosts(lang).filter((post) => post.column === column.id);
+      const paths = [
+        { path: columnPath(lang, column.id), posts: columnPosts, pair: { zh: columnPath('zh', column.id), en: columnPath('en', column.id) } },
+        ...column.stages.map((stage) => ({
+          path: stagePath(lang, column.id, stage.id),
+          posts: columnPosts.filter((post) => post.stage === stage.id),
+          pair: { zh: stagePath('zh', column.id, stage.id), en: stagePath('en', column.id, stage.id) },
+        })),
+      ];
+      return paths.map(({ path, posts: scoped, pair }) => ({
         url: `${SITE_URL}${path}`,
-        lastModified: new Date('2026-10-05'),
+        lastModified: latestDate(scoped) ?? latestDate(columnPosts) ?? latestByLang[lang],
         changeFrequency: 'weekly' as const,
         priority: 0.7,
-      })),
-    ),
+        alternates: alternatesFor(pair),
+      }));
+    }),
   );
 
-  const tagEntries = (['en', 'zh'] as const).flatMap((lang) =>
-    getAllTags(lang).map(({ tag }) => ({
+  const tagEntries = LANGS.flatMap((lang) => {
+    const other: Lang = lang === 'zh' ? 'en' : 'zh';
+    const otherTags = new Set(getAllTags(other).map(({ tag }) => tag));
+    return getAllTags(lang).map(({ tag }) => ({
       url: `${SITE_URL}${tagPath(lang, tag)}`,
-      lastModified: new Date('2026-08-14'),
+      lastModified: latestDate(getPosts(lang, { tag })) ?? latestByLang[lang],
       changeFrequency: 'monthly' as const,
       priority: 0.4,
-    })),
-  );
+      alternates: alternatesFor({
+        [lang]: tagPath(lang, tag),
+        ...(otherTags.has(tag) ? { [other]: tagPath(other, tag) } : {}),
+      }),
+    }));
+  });
 
-  const archiveEntries = (['en', 'zh'] as const).map((lang) => ({
+  const archiveEntries = LANGS.map((lang) => ({
     url: `${SITE_URL}${archivePath(lang)}`,
-    lastModified: new Date('2026-08-14'),
+    lastModified: latestByLang[lang],
     changeFrequency: 'monthly' as const,
     priority: 0.5,
+    alternates: alternatesFor({ zh: archivePath('zh'), en: archivePath('en') }),
   }));
+
+  const homeAlternates = alternatesFor({ zh: '/', en: '/en/' });
 
   return [
     {
       url: `${SITE_URL}/`,
-      lastModified: new Date('2026-08-14'),
+      lastModified: latestByLang.zh,
       changeFrequency: 'weekly' as const,
       priority: 1,
+      alternates: homeAlternates,
     },
     {
       url: `${SITE_URL}/en/`,
-      lastModified: new Date('2026-08-14'),
+      lastModified: latestByLang.en,
       changeFrequency: 'weekly' as const,
       priority: 1,
+      alternates: homeAlternates,
     },
     ...categoryEntries,
     ...columnEntries,

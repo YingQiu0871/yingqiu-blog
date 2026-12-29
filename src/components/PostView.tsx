@@ -15,9 +15,12 @@ import {
 } from '@/lib/blog';
 import { getColumn, columnName, columnPath, stageName, stagePath } from '@/lib/columns';
 import { categoryName, categoryPath, getCategory, tagPath } from '@/lib/categories';
+import { SITE_URL } from '@/lib/metadata';
 import { Embed, MusicList, NoteFrame } from '@/components/embeds';
 import { flatColumnPosts } from '@/components/ColumnIndex';
 import { stagePosts } from '@/components/StageIndex';
+import PostToc from '@/components/PostToc';
+import { extractHeadings } from '@/lib/headings';
 
 const mdxOptions = {
   mdxOptions: {
@@ -34,7 +37,6 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
   const stage = column?.stages.find((item) => item.id === post.stage);
   const homeHref = lang === 'zh' ? '/' : '/en/';
 
-  // In a flat column or a sequential stage (chapters read in order) offer previous / next links.
   let previous: BlogPost | undefined;
   let next: BlogPost | undefined;
   const siblings =
@@ -51,19 +53,40 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
     }
   }
 
+  const postUrl = `${SITE_URL}${postPath(lang, post.slug)}`;
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: post.title,
+    description: post.description,
+    datePublished: post.date,
+    dateModified: post.updated ?? post.date,
+    inLanguage: lang === 'zh' ? 'zh-CN' : 'en',
+    url: postUrl,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': postUrl },
+    author: { '@type': 'Person', name: lang === 'zh' ? '谷昱宁' : 'Yuning Gu', url: 'https://yingqiu.me' },
+    publisher: { '@type': 'Person', name: lang === 'zh' ? '谷昱宁' : 'Yuning Gu', url: 'https://yingqiu.me' },
+    ...(post.cover ? { image: post.cover.startsWith('http') ? post.cover : `${SITE_URL}${post.cover}` } : {}),
+    ...(post.tags.length > 0 ? { keywords: post.tags.join(', ') } : {}),
+  };
+
   return (
-    <article>
+    <article className="post-page">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}
+      />
       <header className="blog-post-header">
         {category && (
-          <p className="eyebrow">
+          <p className="crumb">
             <Link href={categoryPath(lang, post.category)}>{categoryName(category, lang)}</Link>
             {column && (
               <>
-                {' › '}
+                {' / '}
                 <Link href={columnPath(lang, column.id)}>{columnName(column, lang)}</Link>
                 {stage && (
                   <>
-                    {' › '}
+                    {' / '}
                     <Link href={stagePath(lang, column.id, stage.id)}>{stageName(stage, lang)}</Link>
                   </>
                 )}
@@ -119,6 +142,8 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
 
       {post.music && <MusicList tracks={post.music} lang={lang} />}
 
+      <PostToc lang={lang} items={extractHeadings(post.source)} />
+
       <div className="blog-article">
         <MDXRemote source={post.source} options={mdxOptions} components={{ Embed, NoteFrame }} />
       </div>
@@ -147,12 +172,12 @@ export default function PostView({ lang, post }: { lang: Locale; post: BlogPost 
       <footer className="blog-post-footer">
         {column ? (
           <Link className="text-link" href={columnPath(lang, column.id)}>
-            ← {columnName(column, lang)}
+            {columnName(column, lang)}
           </Link>
         ) : (
           category && (
             <Link className="text-link" href={categoryPath(lang, post.category)}>
-              ← {categoryName(category, lang)}
+              {categoryName(category, lang)}
             </Link>
           )
         )}

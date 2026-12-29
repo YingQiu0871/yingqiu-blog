@@ -152,3 +152,13 @@ export function tagPath(lang: string, tag: string): string {
   const encoded = encodeURIComponent(tag);
   return lang === 'zh' ? `/tags/${encoded}/` : `/en/tags/${encoded}/`;
 }
+
+/** Static hosts may hand the tag segment back still percent-encoded. */
+export function decodeTagParam(raw: string): string {
+  if (!/%[0-9A-Fa-f]{2}/.test(raw)) return raw;
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    return raw;
+  }
+}

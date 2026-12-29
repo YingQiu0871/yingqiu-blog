@@ -23,9 +23,9 @@ export default function ColumnIndex({ lang, column }: { lang: Locale; column: Co
   return (
     <>
       <header className="blog-heading">
-        <p className="eyebrow">
+        <p className="crumb">
           {category && <Link href={categoryPath(lang, category.id)}>{categoryName(category, lang)}</Link>}
-          {' › '}
+          {' / '}
           {lang === 'zh' ? '专栏' : 'Column'}
         </p>
         <h1>{copy.name}</h1>
