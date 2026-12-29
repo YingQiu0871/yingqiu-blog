@@ -97,12 +97,13 @@ ${tagLines}
   .join('\n');
 
 const feed = `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
     <title>Qiushui Youxin · 秋水有信</title>
     <link>${SITE_URL}/</link>
     <description>Notes, letters and fragments by Yingqiu — life, old writings, music, reading, and the long road of learning.</description>
-    <language>en</language>
+    <language>zh-CN</language>
+    <atom:link href="${SITE_URL}/feed.xml" rel="self" type="application/rss+xml" />
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
 ${items}
   </channel>

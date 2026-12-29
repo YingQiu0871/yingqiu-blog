@@ -63,6 +63,9 @@ export default function BlogFrame({
 
   return (
     <div className="blog-frame">
+      <a className="skip-link" href="#main-content">
+        {lang === 'zh' ? '跳到正文' : 'Skip to content'}
+      </a>
       <header className="blog-header">
         <div className="blog-header-inner">
           <Link className="blog-brand" href={homePath(lang)}>
@@ -78,11 +81,16 @@ export default function BlogFrame({
           </Link>
 
           <nav className="category-strip" aria-label={lang === 'zh' ? '栏目导航' : 'Section navigation'}>
-            <Link className={isActive(homePath(lang)) ? 'active' : ''} href={homePath(lang)}>
+            <Link
+              className={isActive(homePath(lang)) ? 'active' : ''}
+              aria-current={isActive(homePath(lang)) ? 'page' : undefined}
+              href={homePath(lang)}
+            >
               {lang === 'zh' ? '首页' : 'Home'}
             </Link>
             <Link
               className={isActive(archivePath(lang)) ? 'active' : ''}
+              aria-current={isActive(archivePath(lang)) ? 'page' : undefined}
               href={archivePath(lang)}
             >
               {lang === 'zh' ? '归档' : 'Archive'}
@@ -91,6 +99,7 @@ export default function BlogFrame({
               <Link
                 key={category.id}
                 className={isActive(categoryPath(lang, category.id)) ? 'active' : ''}
+                aria-current={isActive(categoryPath(lang, category.id)) ? 'page' : undefined}
                 href={categoryPath(lang, category.id)}
               >
                 {categoryName(category, lang)}
@@ -127,7 +136,9 @@ export default function BlogFrame({
         </div>
       </header>
 
-      <main className="blog-main">{children}</main>
+      <main className="blog-main" id="main-content" tabIndex={-1}>
+        {children}
+      </main>
 
       <footer className="blog-footer">
         <span>

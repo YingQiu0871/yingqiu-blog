@@ -15,10 +15,15 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const post = getPost('en', slug);
   if (!post) return {};
-  return createPageMetadata('en', postPath('en', slug), {
-    en: { title: post.title, description: post.description },
-    zh: { title: post.title, description: post.description },
-  });
+  return createPageMetadata(
+    'en',
+    postPath('en', slug),
+    {
+      en: { title: post.title, description: post.description },
+      zh: { title: post.title, description: post.description },
+    },
+    { article: { publishedTime: post.date, modifiedTime: post.updated } },
+  );
 }
 
 export default async function EnglishPostPage({

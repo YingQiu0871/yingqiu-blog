@@ -21,7 +21,13 @@ export async function generateMetadata({
     en: { title: `#${tag}`, description: `Posts tagged ${tag} — notes, letters and fragments by Yingqiu.` },
     zh: { title: `#${tag}`, description: `标签 ${tag} 下的文章 — 来自 Yingqiu 的笔记与信笺。` },
   };
-  return createPageMetadata('en', tagPath('en', tag), copy);
+  const shared = getAllTags('zh').some((item) => item.tag === tag);
+  return createPageMetadata('en', tagPath('en', tag), copy, {
+    languages: {
+      en: tagPath('en', tag),
+      ...(shared ? { zh: tagPath('zh', tag) } : {}),
+    },
+  });
 }
 
 export default async function EnglishTagPage({

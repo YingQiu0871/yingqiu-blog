@@ -44,3 +44,6 @@ next-env.d.ts
 # local test artifacts
 tmp-edge-profile*/
 check-*.png
+
+# local unpublished drafts (never commit)
+/drafts/
